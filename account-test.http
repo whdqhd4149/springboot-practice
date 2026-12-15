@@ -1,0 +1,39 @@
+### 신규 계좌 등록
+POST http://localhost:8080/api/accounts/register
+Content-Type: application/json
+
+{
+  "accountNumber": 1004,
+  "balance": 8000000,
+  "accountType": "주식계좌"
+}
+
+### 정상 요청
+POST http://localhost:8080/api/accounts/register
+Content-Type: application/json
+
+{
+  "accountNumber": 1004,
+  "balance": 8000000,
+  "accountType": "주식계좌"
+}
+
+### 잘못된 계좌번호
+POST http://localhost:8080/api/accounts/register
+Content-Type: application/json
+
+{
+  "accountNumber": -1004,
+  "balance": 8000000,
+  "accountType": "주식계좌"
+}
+
+### 잘못된 잔액
+POST http://localhost:8080/api/accounts/register
+Content-Type: application/json
+
+{
+  "accountNumber": 1004,
+  "balance": -8000000,
+  "accountType": "주식계좌"
+}
