@@ -48,3 +48,52 @@ Spring Boot 및 REST API 기초 학습을 위한 실습 저장소
 | GET | /balance | 계좌 잔액 조회 |
 | GET | /account | 계좌 상세 조회 |
 | GET | /accounts | 계좌 목록 조회 |
+
+---
+
+## Day 02 - HTTP 요청 및 응답 처리
+
+### 핵심 개념
+- HTTP Method 및 CRUD
+- @RequestMapping
+- @RequestParam
+- @PathVariable
+- required 및 defaultValue
+- @PostMapping
+- @RequestBody
+- ResponseEntity
+- 직렬화(Serialization) 및 역직렬화(Deserialization)
+- HTTP 상태 코드
+
+### 기본 실습
+- AccountController 생성
+- 공통 요청 경로 설정
+- 단일 및 다중 쿼리 파라미터 전달
+- 필수 파라미터 및 기본값 설정
+- URL 경로 변수 전달
+
+### 추가 실습
+- PathVariable과 RequestParam 동시 사용
+- POST 요청을 통한 JSON 데이터 전달
+- IntelliJ HTTP Client 활용
+- 계좌 등록 요청 데이터 유효성 검사
+- ResponseEntity를 활용한 상태 코드 및 응답 데이터 제어
+
+### 오류 해결
+- 400 Bad Request
+- 404 Not Found
+- 405 Method Not Allowed
+
+### 구현 API
+
+| Method | URL | 기능 |
+|---|---|---|
+| GET | /api/accounts/balance | 잔액 조회 |
+| GET | /api/accounts/number | 계좌번호 조회 |
+| GET | /api/accounts/search | 계좌 검색 조건 전달 |
+| GET | /api/accounts/order | 주문 정보 전달 |
+| GET | /api/accounts/filter | 선택 파라미터 처리 |
+| GET | /api/accounts/history | 페이징 조건 전달 |
+| GET | /api/accounts/{accountNumber} | 특정 계좌번호 조회 |
+| GET | /api/accounts/{accountNumber}/transactions | 거래 내역 조회 조건 전달 |
+| POST | /api/accounts/register | 계좌 등록 요청 및 유효성 검사 |
