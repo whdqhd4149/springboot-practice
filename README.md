@@ -97,3 +97,26 @@ Spring Boot 및 REST API 기초 학습을 위한 실습 저장소
 | GET | /api/accounts/{accountNumber} | 특정 계좌번호 조회 |
 | GET | /api/accounts/{accountNumber}/transactions | 거래 내역 조회 조건 전달 |
 | POST | /api/accounts/register | 계좌 등록 요청 및 유효성 검사 |
+
+## Day 03 - 계층형 아키텍처 및 의존성 주입
+
+### 핵심 개념
+- Layered Architecture
+- Spring Container
+- Bean
+- IoC(Inversion of Control)
+- DI(Dependency Injection)
+- Constructor Injection
+
+### 기본 실습
+- Controller와 Service 계층 분리
+- @Service를 활용한 Bean 등록
+- 생성자 주입을 통한 객체 연결
+- Service 메서드를 활용한 계좌 조회
+
+### 추가 실습
+- 입금 금액 유효성 검증
+- IllegalArgumentException 및 try-catch 활용
+- ResponseEntity를 활용한 HTTP 응답 처리
+- curl을 활용한 GET 외 POST 요청 테스트
+- 정상 입금 요청 및 음수·0원 입금 요청 검증
