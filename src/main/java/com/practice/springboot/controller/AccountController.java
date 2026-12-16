@@ -13,6 +13,7 @@ package com.practice.springboot.controller;
     - 동일한 HTTP Method와 요청 경로가 중복되지 않도록 한다.
  */
 
+import com.practice.springboot.service.AccountService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,6 +27,13 @@ import org.springframework.http.ResponseEntity;
 @RestController
 @RequestMapping("/api/accounts")
 public class AccountController {
+
+    private final AccountService accountService;
+
+    // 생성자 주입
+    public AccountController(AccountService accountService){
+        this.accountService = accountService;
+    }
 
     @GetMapping("/balance")
     public int getBalance(){
@@ -122,10 +130,8 @@ public class AccountController {
      */
 
     @GetMapping("/{accountNumber}")
-    public String getAccount(
-            @PathVariable("accountNumber") int accountNumber){
-
-        return "조회 계좌번호: " + accountNumber;
+    public String getAccount(@PathVariable int accountNumber) {
+        return accountService.getAccount(accountNumber);
     }
 
     /*
@@ -189,6 +195,24 @@ public class AccountController {
 
         // 정상 응답
         return ResponseEntity.ok(account);
+    }
+
+    @PostMapping("/deposit")
+    public ResponseEntity<String> deposit(@RequestParam int amount){
+
+        try {
+            // Service의 입금 메서드 호출
+            String result = accountService.deposit(amount);
+
+            // 정상 처리 : 200
+            return ResponseEntity.ok(result);
+
+        } catch (IllegalArgumentException e){
+
+            // 잘못된 요청: 400
+            return ResponseEntity.badRequest().body(e.getMessage());
+
+        }
     }
 
 
