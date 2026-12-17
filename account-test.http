@@ -37,3 +37,33 @@ Content-Type: application/json
   "balance": -8000000,
   "accountType": "주식계좌"
 }
+
+### 정상등록
+POST http://localhost:8080/api/accounts/register
+Content-Type: application/json
+
+{
+  "accountNumber": 1001,
+  "balance": 5000000,
+  "accountType": "TRADING"
+}
+
+### 잘못된 계좌번호
+POST http://localhost:8080/api/accounts/register
+Content-Type: application/json
+
+{
+  "accountNumber": -1001,
+  "balance": 5000000,
+  "accountType": "TRADING"
+}
+
+### 잘못된 잔액
+POST http://localhost:8080/api/accounts/register
+Content-Type: application/json
+
+{
+  "accountNumber": 1001,
+  "balance": -5000000,
+  "accountType": "TRADING"
+}
