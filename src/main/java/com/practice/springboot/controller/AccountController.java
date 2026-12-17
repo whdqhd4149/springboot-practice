@@ -173,49 +173,23 @@ public class AccountController {
      */
 
     @PostMapping("/register")
-    public ResponseEntity<?> registerAccount(@RequestBody AccountDTO account){
+    public ResponseEntity<AccountDTO> registerAccount(@RequestBody AccountDTO account){
 
-//        // 전달받은 데이터 콘솔 출력
-//        System.out.println("계좌번호: " + account.getAccountNumber());
-//        System.out.println("잔액: " + account.getBalance());
-//        System.out.println("계좌 유형: " + account.getAccountType());
-//
-//        // 전달받은 객체 반환
-//        return account;
+        // Service에 계좌 등록 요청
+        AccountDTO result = accountService.registerAccount(account);
 
-        // 계좌번호 유효성 검사
-        if(account.getAccountNumber() <= 0){
-            return ResponseEntity.badRequest().body("잘못된 계좌번호입니다.");
-        }
-
-        // 잔액 유효성 검사
-        if(account.getBalance() < 0){
-            return ResponseEntity.badRequest().body("잔액은 음수일 수 없습니다.");
-        }
-
-        // 정상 응답
-        return ResponseEntity.ok(account);
+        // 정상 처리: HTTP 200
+        return ResponseEntity.ok(result);
     }
 
     @PostMapping("/deposit")
-    public ResponseEntity<String> deposit(@RequestParam int amount){
+    public ResponseEntity<String> deposit(@RequestParam int amount) {
 
-        try {
-            // Service의 입금 메서드 호출
-            String result = accountService.deposit(amount);
+        // Service의 입금 메서드 호출
+        String result = accountService.deposit(amount);
 
-            // 정상 처리 : 200
-            return ResponseEntity.ok(result);
+        // 정상 처리: HTTP 200
+        return ResponseEntity.ok(result);
 
-        } catch (IllegalArgumentException e){
-
-            // 잘못된 요청: 400
-            return ResponseEntity.badRequest().body(e.getMessage());
-
-        }
     }
-
-
-
-
 }

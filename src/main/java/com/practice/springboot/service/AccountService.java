@@ -17,22 +17,40 @@ package com.practice.springboot.service;
  */
 
 import org.springframework.stereotype.Service;
+import com.practice.springboot.dto.AccountDTO;
 
 @Service
 public class AccountService {
 
     // 계좌 조회
-    public String getAccount(int accountNumber){
+    public String getAccount(int accountNumber) {
         return "계좌번호: " + accountNumber;
     }
 
     // 입금 금액 검증 및 요청 처리
-    public String deposit(int amount){
+    public String deposit(int amount) {
 
-        if(amount <= 0){
+        if (amount <= 0) {
             throw new IllegalArgumentException("입금액은 0보다 커야 합니다.");
         }
 
         return amount + "원 입금 요청 성공";
+    }
+
+    // 계좌 등록 및 유효성 검사
+    public AccountDTO registerAccount(AccountDTO account) {
+
+        // 계좌번호 유효성 검사
+        if (account.getAccountNumber() <= 0) {
+            throw new IllegalArgumentException("잘못된 계좌번호입니다.");
+        }
+
+        // 잔애 유효성 검사
+        if (account.getBalance() < 0) {
+            throw new IllegalArgumentException("잔액은 음수일 수 없습니다.");
+        }
+
+        // 검증이 완료된 계좌 객체 변황
+        return account;
     }
 }
