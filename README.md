@@ -120,3 +120,23 @@ Spring Boot 및 REST API 기초 학습을 위한 실습 저장소
 - ResponseEntity를 활용한 HTTP 응답 처리
 - curl을 활용한 GET 외 POST 요청 테스트
 - 정상 입금 요청 및 음수·0원 입금 요청 검증
+
+## Day 4 - 전역 예외 처리 및 오류 응답 DTO
+
+### 핵심 개념
+- @RestControllerAdvice
+- @ExceptionHandler
+- 전역 예외 처리
+- 오류 응답 DTO
+- 계층별 역할 분리
+
+### 기본 실습
+- GlobalExceptionHandler 구현
+- Controller 내부 try-catch 제거
+- Service 계층에서 유효성 검사 및 예외 발생
+- ErrorResponseDTO를 활용한 JSON 오류 응답 반환
+
+### 추가 실습
+- Postman을 활용한 REST API 테스트
+- 정상 요청 및 잘못된 요청의 HTTP 상태 코드 확인
+- @RequestParam과 @RequestBody의 데이터 전달 방식 복습
