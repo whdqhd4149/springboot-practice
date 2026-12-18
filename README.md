@@ -162,3 +162,25 @@ Spring Boot 및 REST API 기초 학습을 위한 실습 저장소
 - ErrorResponseDTO를 활용한 오류 응답 형식 통일
 - Postman을 활용한 REST API 테스트
 - DTO 유효성 검증과 Service 비즈니스 로직 검증의 차이 학습
+
+## Day 6 - Repository 및 REST API CRUD
+
+### 핵심 개념
+- Repository
+- 3계층 아키텍처
+- CRUD
+- @PutMapping
+- @DeleteMapping
+- HTTP 204 No Content
+
+### 기본 실습
+- Repository 계층 생성
+- HashMap 기반 데이터 저장
+- Service와 Repository 의존성 주입
+- 계좌 등록, 조회, 수정, 삭제 기능 구현
+
+### 추가 실습
+- 중복 계좌번호 검증
+- 수정 대상 및 삭제 대상 존재 여부 검증
+- 전역 예외 처리 연동
+- Postman을 활용한 CRUD 테스트
