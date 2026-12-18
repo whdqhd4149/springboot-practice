@@ -140,3 +140,25 @@ Spring Boot 및 REST API 기초 학습을 위한 실습 저장소
 - Postman을 활용한 REST API 테스트
 - 정상 요청 및 잘못된 요청의 HTTP 상태 코드 확인
 - @RequestParam과 @RequestBody의 데이터 전달 방식 복습
+
+## Day 5 - Validation(유효성 검증)
+
+### 핵심 개념
+- Bean Validation
+- @Valid
+- @Positive
+- @PositiveOrZero
+- @NotBlank
+- MethodArgumentNotValidException
+
+### 기본 실습
+- Validation 의존성 추가
+- DTO 필드별 유효성 검증 조건 설정
+- Controller 요청 데이터 검증
+- 정상 및 유효성 검증 실패 테스트
+
+### 추가 실습
+- GlobalExceptionHandler를 활용한 검증 예외 처리
+- ErrorResponseDTO를 활용한 오류 응답 형식 통일
+- Postman을 활용한 REST API 테스트
+- DTO 유효성 검증과 Service 비즈니스 로직 검증의 차이 학습
