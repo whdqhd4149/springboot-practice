@@ -14,16 +14,12 @@ package com.practice.springboot.controller;
  */
 
 import com.practice.springboot.service.AccountService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.*;
 import com.practice.springboot.dto.AccountDTO;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.http.ResponseEntity;
 import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 @RestController
 @RequestMapping("/api/accounts")
@@ -131,8 +127,14 @@ public class AccountController {
      */
 
     @GetMapping("/{accountNumber}")
-    public String getAccount(@PathVariable int accountNumber) {
-        return accountService.getAccount(accountNumber);
+    public ResponseEntity<AccountDTO> getAccount(
+            @PathVariable int accountNumber) {
+
+        // Service에 계좌 조회 요청
+        AccountDTO result = accountService.getAccount(accountNumber);
+
+        // HTTP 200 및 조회된 계좌 정보 반환
+        return ResponseEntity.ok(result);
     }
 
     /*
@@ -191,6 +193,25 @@ public class AccountController {
 
         // 정상 처리: HTTP 200
         return ResponseEntity.ok(result);
-
     }
+
+    @PutMapping("/{accountNumber}")
+    public ResponseEntity<AccountDTO> updateAccount(
+            @PathVariable int accountNumber,
+            @Valid @RequestBody AccountDTO account){
+
+        AccountDTO result = accountService.updateAccount(accountNumber, account);
+
+        return ResponseEntity.ok(result);
+    }
+
+    // 계좌 삭제 요청
+    @DeleteMapping("/{accountNumber}")
+    public ResponseEntity<Void> deleteAccount(
+        @PathVariable int accountNumber){
+
+    accountService.deleteAccount(accountNumber);
+
+    return ResponseEntity.noContent().build();
+        }
 }

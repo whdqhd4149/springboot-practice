@@ -16,15 +16,32 @@ package com.practice.springboot.service;
     - Service에서 HTTP 응답을 직접 처리하지 않는다.
  */
 
+import com.practice.springboot.repository.AccountRepository;
 import org.springframework.stereotype.Service;
 import com.practice.springboot.dto.AccountDTO;
 
 @Service
 public class AccountService {
 
+    private final AccountRepository accountRepository;
+
+    public AccountService(AccountRepository accountRepository){
+        this.accountRepository = accountRepository;
+    }
+
     // 계좌 조회
-    public String getAccount(int accountNumber) {
-        return "계좌번호: " + accountNumber;
+    public AccountDTO getAccount(int accountNumber) {
+
+        // Repository에서 계좌 조회
+        AccountDTO account = accountRepository.findByAccountNumber(accountNumber);
+
+        // 계좌 존재 여부 검사
+        if (account == null){
+            throw new IllegalArgumentException("존재하지 않는 계좌입니다.");
+        }
+
+        // 조회된 계좌 객체 반환
+        return account;
     }
 
     // 입금 금액 검증 및 요청 처리
@@ -45,12 +62,45 @@ public class AccountService {
             throw new IllegalArgumentException("잘못된 계좌번호입니다.");
         }
 
-        // 잔애 유효성 검사
+        // 잔액 유효성 검사
         if (account.getBalance() < 0) {
             throw new IllegalArgumentException("잔액은 음수일 수 없습니다.");
         }
 
-        // 검증이 완료된 계좌 객체 변황
-        return account;
+        // 중복 계좌번호 검사
+        if (accountRepository.existsByAccountNumber(account.getAccountNumber())){
+            throw new IllegalArgumentException("이미 등록된 계좌번호입니다.");
+        }
+
+        // 검증 완료 후 Repository에 저장
+        return accountRepository.save(account);
+    }
+
+    public AccountDTO updateAccount(int accountNumber, AccountDTO account){
+
+        // 수정 대상 계좌 존재 여부 확인
+        if(!accountRepository.existsByAccountNumber(accountNumber)){
+            throw new IllegalArgumentException("존재하지 않는 계좌입니다.");
+        }
+
+        // URL과 요청 본문의 계좌번호 일치 여부 확인
+        if (accountNumber != account.getAccountNumber()){
+            throw new IllegalArgumentException("계좌번호가 일치하지 않습니다.");
+        }
+
+        // 기존 계좌 정보 덮어쓰기
+        return accountRepository.save(account);
+    }
+
+    // 계좌 삭제
+    public void deleteAccount(int accountNumber){
+
+        // 계좌 존재 여부 확인
+        if (!accountRepository.existsByAccountNumber(accountNumber)){
+            throw new IllegalArgumentException("존재하지 않는 계좌입니다.");
+        }
+
+        // Repository에 삭제 요청
+        accountRepository.deleteByAccountNumber(accountNumber);
     }
 }
