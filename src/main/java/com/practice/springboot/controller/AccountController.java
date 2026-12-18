@@ -23,6 +23,7 @@ import com.practice.springboot.dto.AccountDTO;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.http.ResponseEntity;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/accounts")
@@ -173,7 +174,7 @@ public class AccountController {
      */
 
     @PostMapping("/register")
-    public ResponseEntity<AccountDTO> registerAccount(@RequestBody AccountDTO account){
+    public ResponseEntity<AccountDTO> registerAccount(@Valid @RequestBody AccountDTO account){
 
         // Service에 계좌 등록 요청
         AccountDTO result = accountService.registerAccount(account);

@@ -14,10 +14,21 @@ package com.practice.springboot.dto;
     - 실제 입금, 출금 등의 비즈니스 로직은 별도로 관리한다.
  */
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
+
 public class AccountDTO {
 
+    @Positive(message = "계좌번호는 0보다 커야 합니다.")
     private int accountNumber;
+
+    // 잔액은 0 이상이어야 한다
+    @PositiveOrZero(message = "잔액은 0 이상이어야 합니다.")
     private int balance;
+
+    // 계좌 유형은 비어 있으면 안 된다.
+    @NotBlank(message = "계좌 유형을 입력해야 합니다.")
     private String accountType;
 
     public AccountDTO(int accountNumber, int balance, String accountType){
