@@ -22,6 +22,15 @@ import org.springframework.validation.FieldError;
 public class GlobalExceptionHandler {
 
     // IllegalArgumentException 발생 시 처리
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponseDTO> handleIllegalArgumentException(IllegalArgumentException e){
+
+        ErrorResponseDTO error = new ErrorResponseDTO(400, e.getMessage());
+
+        return ResponseEntity.badRequest().body(error);
+    }
+
+    // DTO 유효성 검증 실패 시 처리
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponseDTO> handleValidationException(MethodArgumentNotValidException e) {
 
