@@ -184,3 +184,37 @@ Spring Boot 및 REST API 기초 학습을 위한 실습 저장소
 - 수정 대상 및 삭제 대상 존재 여부 검증
 - 전역 예외 처리 연동
 - Postman을 활용한 CRUD 테스트
+
+## Day 7 - JPA 및 데이터베이스 기반 CRUD
+
+### 핵심 개념
+- ORM, JPA, Hibernate
+- H2 Database
+- @Entity, @Table, @Id, @Column
+- JpaRepository
+- DTO와 Entity의 차이
+- Optional 및 orElseThrow()
+
+### 기본 실습
+- JPA 및 H2 의존성 추가
+- 데이터베이스 연결 설정
+- Entity 클래스 생성 및 테이블 자동 생성
+- JpaRepository 인터페이스 구현
+- Controller, Service, Repository 계층 연결
+- DTO와 Entity 간 데이터 변환
+
+### 추가 실습
+- 데이터베이스 기반 계좌 CRUD 구현
+- 중복 계좌번호 및 데이터 존재 여부 검증
+- 서버 재시작 후 데이터 유지 확인
+- Postman을 활용한 REST API 테스트
+- 클래스별 핵심 주석 및 데이터 처리 흐름 정리
+
+### 구현 API
+
+| Method | URL | 기능 |
+|---|---|---|
+| POST | /api/jpa/accounts | 계좌 등록 |
+| GET | /api/jpa/accounts/{accountNumber} | 계좌 조회 |
+| PUT | /api/jpa/accounts/{accountNumber} | 계좌 수정 |
+| DELETE | /api/jpa/accounts/{accountNumber} | 계좌 삭제 |
