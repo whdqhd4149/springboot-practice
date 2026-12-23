@@ -14,13 +14,17 @@ package com.practice.springboot.controller;
  */
 
 import com.practice.springboot.dto.AccountDTO;
+import com.practice.springboot.entity.AccountEntity;
 import com.practice.springboot.service.AccountJpaService;
 import com.practice.springboot.service.AccountService;
 import jakarta.validation.Valid;
+import org.apache.coyote.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import java.util.List;
+import org.springframework.data.domain.Page;
 
 // REST API 요청 및 JSON 응답 처리
 @RestController
@@ -77,5 +81,52 @@ public class AccountJpaController {
 
         // 삭제 성공 시 응답 본문 없이 204 반환
         return ResponseEntity.noContent().build();
+    }
+
+    // READ: 전체 계좌 조회
+    @GetMapping
+    public ResponseEntity<List<AccountDTO>> getAllAccounts(){
+
+        return ResponseEntity.ok(service.getAllAccounts());
+    }
+
+    // 계좌 유형별 조회
+    @GetMapping("/type")
+    public ResponseEntity<List<AccountDTO>> getAccountsByType(
+            @RequestParam String accountType){
+
+        return ResponseEntity.ok(
+                service.getAccountsByType(accountType)
+        );
+    }
+
+    // 최소 잔액 기준 계좌 조회 API
+    @GetMapping("/balance")
+    public ResponseEntity<List<AccountDTO>> getAccountsByBalance(
+            @RequestParam int balance){
+
+        return ResponseEntity.ok(
+                service.getAccountsByBalance(balance)
+        );
+    }
+
+    // 잔액 기준 내림차순 조회 API
+    @GetMapping("/sort")
+    public ResponseEntity<List<AccountDTO>> getAccountsOrderByBalance(){
+
+        return ResponseEntity.ok(
+                service.getAccountOrderByBalance()
+        );
+    }
+
+    //전체 계좌 페이징 조회 API
+    @GetMapping("/page")
+    public ResponseEntity<Page<AccountDTO>> getAccountsByPage(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size){
+
+        return ResponseEntity.ok(
+                service.getAccountsByPage(page, size)
+        );
     }
 }

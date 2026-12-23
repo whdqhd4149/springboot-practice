@@ -18,6 +18,12 @@ import com.practice.springboot.dto.AccountDTO;
 import com.practice.springboot.entity.AccountEntity;
 import com.practice.springboot.repository.AccountJpaRepository;
 import org.springframework.stereotype.Service;
+import java.util.List;
+import java.util.ArrayList;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 // Service 객체를 Spring Bean으로 등록
 @Service
@@ -109,5 +115,99 @@ public class AccountJpaService {
 
         // 기본키를 기준으로 데이터 삭제
         repository.deleteById(accountNumber);
+    }
+
+    // READ: 전체 계좌 조회
+    public List<AccountDTO> getAllAccounts(){
+
+        List<AccountEntity> entities = repository.findAll();
+
+        List<AccountDTO> accounts = new ArrayList<>();
+
+        for (AccountEntity entity : entities){
+            accounts.add(new AccountDTO(
+                    entity.getAccountNumber(),
+                    entity.getBalance(),
+                    entity.getAccountType()
+            ));
+        }
+
+        return accounts;
+    }
+
+    // 계좌 유형별 조회
+    public List<AccountDTO> getAccountsByType(String accountType){
+
+        List<AccountEntity> entities =
+                repository.findByAccountType(accountType);
+
+        List<AccountDTO> accounts = new ArrayList<>();
+
+        for (AccountEntity entity : entities){
+            accounts.add(new AccountDTO(
+                    entity.getAccountNumber(),
+                    entity.getBalance(),
+                    entity.getAccountType()
+            ));
+        }
+
+        return accounts;
+    }
+
+    // 최소 잔액을 기준으로 계좌 조회
+    public List<AccountDTO> getAccountsByBalance(int balance){
+
+        List<AccountEntity> entities =
+                repository.findByBalanceGreaterThanEqual(balance);
+
+        List<AccountDTO> accounts = new ArrayList<>();
+
+        for (AccountEntity entity : entities){
+            accounts.add(new AccountDTO(
+                    entity.getAccountNumber(),
+                    entity.getBalance(),
+                    entity.getAccountType()
+            ));
+        }
+
+        return accounts;
+    }
+
+    // 잔액 기준 내림차순 조회
+    public List<AccountDTO> getAccountOrderByBalance(){
+
+        List<AccountEntity> entities =
+                repository.findAllByOrderByBalanceDesc();
+
+        List<AccountDTO> accounts = new ArrayList<>();
+
+        for (AccountEntity entity : entities){
+            accounts.add(new AccountDTO(
+                    entity.getAccountNumber(),
+                    entity.getBalance(),
+                    entity.getAccountType()
+            ));
+
+        }
+
+        return accounts;
+    }
+
+    // 전체 계좌 페이징 조회
+    public Page<AccountDTO> getAccountsByPage(int page, int size){
+
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("accountNumber").ascending()
+        );
+
+        Page<AccountEntity> entities = repository.findAll(pageable);
+
+        return entities.map(entity -> new AccountDTO(
+                entity.getAccountNumber(),
+                entity.getBalance(),
+                entity.getAccountType()
+        ));
     }
 }
