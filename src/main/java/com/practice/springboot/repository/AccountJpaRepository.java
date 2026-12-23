@@ -15,10 +15,19 @@ package com.practice.springboot.repository;
 
 import com.practice.springboot.entity.AccountEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
 
 // JpaRepository를 상속받아 데이터베이스 CRUD 기능 사용
 public interface AccountJpaRepository
         extends JpaRepository <AccountEntity, Integer> {
+
+    List<AccountEntity> findByAccountType(String accountType);
+
+    // 특정 금액 이상의 잔액을 가진 계좌 조회
+    List<AccountEntity> findByBalanceGreaterThanEqual(int balance);
+
+    // 잔액이 높은 순서대로 전체 계좌 조회
+    List<AccountEntity> findAllByOrderByBalanceDesc();
 
     // AccountEntity: 관리할 Entity
     // Integer: Entity의 기본키(PK) 자료형
