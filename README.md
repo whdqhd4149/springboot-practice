@@ -218,3 +218,36 @@ Spring Boot 및 REST API 기초 학습을 위한 실습 저장소
 | GET | /api/jpa/accounts/{accountNumber} | 계좌 조회 |
 | PUT | /api/jpa/accounts/{accountNumber} | 계좌 수정 |
 | DELETE | /api/jpa/accounts/{accountNumber} | 계좌 삭제 |
+
+## Day 8 - JPA 검색, 정렬 및 페이징
+
+### 핵심 개념
+- Query Method
+- 조건 검색 및 데이터 정렬
+- Pageable, PageRequest, Page
+- Pagination
+- Lambda Expression
+- Page.map()
+
+### 기본 실습
+- JpaRepository를 활용한 전체 계좌 조회
+- 계좌 유형별 조건 검색 구현
+- 최소 잔액 기준 계좌 조회 구현
+- 잔액 기준 내림차순 정렬 구현
+
+### 추가 실습
+- PageRequest를 활용한 페이징 조건 설정
+- Page 객체를 활용한 페이징 응답 반환
+- map()과 람다식을 활용한 Entity-DTO 변환
+- Postman 및 curl을 활용한 REST API 테스트
+- 전체 데이터 수 및 페이지 정보 확인
+
+### 구현 API
+
+| Method | URL | 기능 |
+|---|---|---|
+| GET | /api/jpa/accounts | 전체 계좌 조회 |
+| GET | /api/jpa/accounts/type | 계좌 유형별 검색 |
+| GET | /api/jpa/accounts/balance | 최소 잔액 기준 검색 |
+| GET | /api/jpa/accounts/sort | 잔액 기준 내림차순 정렬 |
+| GET | /api/jpa/accounts/page | 계좌 페이징 조회 |
