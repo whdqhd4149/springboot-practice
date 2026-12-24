@@ -129,4 +129,37 @@ public class AccountJpaController {
                 service.getAccountsByPage(page, size)
         );
     }
+
+    // 계좌 입금 API
+    @PostMapping("/{accountNumber}/deposit")
+    public ResponseEntity<AccountDTO> deposit(
+            @PathVariable int accountNumber,
+            @RequestParam int amount) {
+
+        return ResponseEntity.ok(
+                service.deposit(accountNumber, amount)
+        );
+    }
+
+    // 계좌 출금 API
+    @PostMapping("/{accountNumber}/withdraw")
+    public ResponseEntity<AccountDTO> withdraw(
+            @PathVariable int accountNumber,
+            @RequestParam int amount) {
+
+        return ResponseEntity.ok(
+                service.withdraw(accountNumber, amount)
+        );
+    }
+
+    // 계좌 이체 API
+    @PostMapping("/transfer")
+    public ResponseEntity<Void> transfer(
+            @RequestParam int fromAccountNumber,
+            @RequestParam int toAccountNumber,
+            @RequestParam int amount) {
+        service.transfer(fromAccountNumber, toAccountNumber, amount);
+
+        return ResponseEntity.noContent().build();
+    }
 }

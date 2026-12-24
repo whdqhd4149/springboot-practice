@@ -39,19 +39,19 @@ public class AccountEntity {
     private String accountType;
 
     // JPA가 객체를 생성할 때 사용하는 기본 생성자
-    protected AccountEntity(){
+    protected AccountEntity() {
 
     }
 
     // 전달받은 데이터로 Entity 객체 생성
-    public AccountEntity(int accountNumber, int balance, String accountType){
+    public AccountEntity(int accountNumber, int balance, String accountType) {
         this.accountNumber = accountNumber;
         this.balance = balance;
         this.accountType = accountType;
     }
 
     // 계좌번호 반환
-    public int getAccountNumber(){
+    public int getAccountNumber() {
         return accountNumber;
     }
 
@@ -63,5 +63,27 @@ public class AccountEntity {
     // 계좌 유형 반환
     public String getAccountType() {
         return accountType;
+    }
+
+    // 계좌 잔액 증가
+    public void deposit(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("입금액은 0보다 커야 합니다.");
+        }
+
+        this.balance += amount;
+    }
+
+    // 계좌 잔액 차감
+    public void withdraw(int amount) {
+
+        if (amount <= 0) {
+            throw new IllegalArgumentException("출금액은 0보다 커야 합니다.");
+        }
+
+        if (amount > this.balance) {
+            throw new IllegalArgumentException("잔액이 부족합니다.");
+        }
+        this.balance -= amount;
     }
 }
