@@ -251,3 +251,30 @@ Spring Boot 및 REST API 기초 학습을 위한 실습 저장소
 | GET | /api/jpa/accounts/balance | 최소 잔액 기준 검색 |
 | GET | /api/jpa/accounts/sort | 잔액 기준 내림차순 정렬 |
 | GET | /api/jpa/accounts/page | 계좌 페이징 조회 |
+
+## Day 09 - JPA 트랜잭션 및 변경 감지
+
+### 핵심 개념
+- 트랜잭션(Transaction)
+- @Transactional
+- 영속성 컨텍스트(Persistence Context)
+- 변경 감지(Dirty Checking)
+- Commit / Rollback
+
+### 기본 실습
+- Entity 입금 및 출금 메서드 구현
+- 입출금 금액 및 잔액 유효성 검증
+- Service 계층 트랜잭션 적용
+- 변경 감지를 활용한 데이터 수정
+
+### 추가 실습
+- 계좌 간 이체 기능 구현
+- 예외 발생 시 트랜잭션 롤백 확인
+- Postman을 활용한 정상 및 예외 요청 테스트
+
+### 구현 API
+| Method | URL | 기능 |
+|---|---|---|
+| POST | /api/jpa/accounts/{accountNumber}/deposit | 계좌 입금 |
+| POST | /api/jpa/accounts/{accountNumber}/withdraw | 계좌 출금 |
+| POST | /api/jpa/accounts/transfer | 계좌 이체 |
