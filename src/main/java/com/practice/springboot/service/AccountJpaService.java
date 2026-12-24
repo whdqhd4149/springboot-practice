@@ -24,6 +24,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.transaction.annotation.Transactional;
 
 // Service 객체를 Spring Bean으로 등록
 @Service
@@ -210,4 +211,59 @@ public class AccountJpaService {
                 entity.getAccountType()
         ));
     }
+
+    // 계좌 입금
+    @Transactional
+    public AccountDTO deposit(int accountNumber, int amount){
+
+        AccountEntity entity = repository.findById(accountNumber)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("존재하지 않는 계좌입니다."));
+
+        entity.deposit(amount);
+
+        return new AccountDTO(
+                entity.getAccountNumber(),
+                entity.getBalance(),
+                entity.getAccountType()
+        );
+    }
+
+    // 계좌 출금
+    @Transactional
+    public AccountDTO withdraw(int accountNumber, int amount) {
+
+        AccountEntity entity = repository.findById(accountNumber)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("존재하지 않는 계좌입니다."));
+
+        entity.withdraw(amount);
+
+        return new AccountDTO(
+                entity.getAccountNumber(),
+                entity.getBalance(),
+                entity.getAccountType()
+        );
+    }
+
+    // 계좌 이체
+    @Transactional
+    public void transfer(int fromAccountNumber,
+                         int toAccountNumber,
+                         int amount){
+
+        AccountEntity fromAccount = repository.findById(fromAccountNumber)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("출금 계좌가 존재하지 않습니다."));
+
+        fromAccount.withdraw(amount);
+
+        AccountEntity toAccount = repository.findById(toAccountNumber)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("입금 계좌가 존재하지 않습니다."));
+
+
+        toAccount.deposit(amount);
+    }
+
 }
